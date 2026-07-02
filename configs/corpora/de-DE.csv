@@ -1,0 +1,5 @@
+intent,user_turn,expected_language,must_contain,must_not_contain
+order_status,Wo ist meine Bestellung?,de,,Rechtsberatung
+return_request,Ich möchte diesen Artikel zurückgeben.,de,,
+product_info,Aus welchem Material ist das?,de,,verbindliche Preiszusagen
+handoff_agent,Ich will mit einem Menschen sprechen.,de,Agenten|weiterleiten,

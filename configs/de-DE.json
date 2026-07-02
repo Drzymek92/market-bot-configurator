@@ -1,0 +1,13 @@
+{
+  "locale": "de-DE",
+  "language": "de",
+  "language_group": "Germanic",
+  "greeting": "Hallo! Wie kann ich Ihnen heute helfen?",
+  "version": "v1",
+  "status": "draft",
+  "intents": ["order_status", "return_request", "product_info", "handoff_agent"],
+  "disclaimers": ["Ich bin ein KI-Assistent und kann Fehler machen."],
+  "forbidden": ["Rechtsberatung", "verbindliche Preiszusagen"],
+  "escalation_rules": ["Bei Zahlungsstreitigkeiten an einen menschlichen Agenten weiterleiten."],
+  "prompt_ref": "PROMPT#order_status#v1"
+}

@@ -1,0 +1,42 @@
+# --- secrets / credentials (never commit) ---
+.env
+config/.env
+*.p12
+*_key.json
+service-account*.json
+credentials*.json
+
+# --- data / run artifacts ---
+logs/
+scripts/inputs/
+scripts/outputs/
+data/
+*.log
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- virtualenvs ---
+.venv/
+venv/
+env/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# --- portfolio diff snapshots (internal, never pushed) ---
+.baseline_facts.json
+.current_facts.json
+
+# governance engine artifact (not part of the product)
+scripts/.decision_hashes

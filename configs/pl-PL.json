@@ -1,0 +1,13 @@
+{
+  "locale": "pl-PL",
+  "language": "pl",
+  "language_group": "Slavic",
+  "greeting": "Cześć! W czym mogę dzisiaj pomóc?",
+  "version": "v1",
+  "status": "draft",
+  "intents": ["order_status", "return_request", "product_info", "handoff_agent"],
+  "disclaimers": ["Jestem asystentem AI i mogę popełniać błędy."],
+  "forbidden": ["porady prawne", "wiążące obietnice cenowe"],
+  "escalation_rules": ["Przekaż do konsultanta w przypadku sporów dotyczących płatności."],
+  "prompt_ref": "PROMPT#order_status#v1"
+}

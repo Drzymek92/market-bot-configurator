@@ -1,0 +1,13 @@
+{
+  "locale": "es-ES",
+  "language": "es",
+  "language_group": "Latin",
+  "greeting": "¡Hola! ¿En qué puedo ayudarte hoy?",
+  "version": "v1",
+  "status": "draft",
+  "intents": ["order_status", "return_request", "product_info", "handoff_agent"],
+  "disclaimers": ["Soy un asistente de IA y puedo cometer errores."],
+  "forbidden": ["asesoramiento legal", "promesas de precio vinculantes"],
+  "escalation_rules": ["Derivar a un agente humano en disputas de pago."],
+  "prompt_ref": "PROMPT#order_status#v1"
+}

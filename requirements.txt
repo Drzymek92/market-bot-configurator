@@ -1,0 +1,6 @@
+# Runtime dependencies (pinned).
+boto3==1.35.29            # AWS DynamoDB config store + S3 assets (D11)
+pydantic==2.13.4          # config / schema validation (D10)
+langchain-openai==1.1.10  # LLM via an OpenAI-compatible gateway (scripts/llm_client.py; judge — D12/D14)
+python-dotenv==0.21.0     # load LLM_*/AWS_* from config/.env
+langdetect==1.0.9         # deterministic (seeded) language detection for multilingual QA (D14, M3)

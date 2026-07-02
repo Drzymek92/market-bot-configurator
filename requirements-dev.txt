@@ -1,0 +1,4 @@
+# Dev/test dependencies (pinned). Install after requirements.txt.
+-r requirements.txt
+pytest==8.4.2
+moto[dynamodb]==5.2.2   # offline AWS mocking for DynamoDB/S3 tests (D15); [dynamodb] adds PartiQL parser

@@ -1,0 +1,13 @@
+{
+  "locale": "el-GR",
+  "language": "el",
+  "language_group": "Greek",
+  "greeting": "Γεια σας! Πώς μπορώ να σας βοηθήσω σήμερα;",
+  "version": "v1",
+  "status": "draft",
+  "intents": ["order_status", "return_request", "product_info", "handoff_agent"],
+  "disclaimers": ["Είμαι βοηθός τεχνητής νοημοσύνης και μπορεί να κάνω λάθη."],
+  "forbidden": ["νομικές συμβουλές", "δεσμευτικές υποσχέσεις τιμών"],
+  "escalation_rules": ["Προώθηση σε ανθρώπινο εκπρόσωπο σε διαφορές πληρωμών."],
+  "prompt_ref": "PROMPT#order_status#v1"
+}

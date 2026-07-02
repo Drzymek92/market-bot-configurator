@@ -1,0 +1,5 @@
+# Optional UI dependency — the Streamlit reviewer + analytics dashboard (M6/M7).
+# NOT required to run the core, the CLI, or the offline test suite. Kept separate so CI stays
+# offline (the app is a thin layer over scripts/; scripts/ never imports streamlit).
+-r requirements.txt
+streamlit==1.32.0
