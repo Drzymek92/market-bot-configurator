@@ -123,6 +123,8 @@ The build is driven by a small set of explicit, stable design decisions:
 - The AWS DynamoDB/S3 work is self-directed practice, not a hosted production deployment.
 - Every performance number here comes from an actual run of the harness — none are illustrative.
 
+See [LIMITATIONS.md](LIMITATIONS.md) for the full scope-and-limits statement.
+
 ## Roadmap
 
 - ✅ M0 config store · ✅ M1 config + deploy · ✅ M2 prompt lab (**MVP**)

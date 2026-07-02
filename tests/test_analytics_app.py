@@ -14,6 +14,10 @@ from scripts.review import item_id  # noqa: E402
 
 APP = str(Path(__file__).resolve().parents[1] / "app" / "analytics_app.py")
 TS = "2026-07-01T10:00:00+00:00"
+# AppTest's default script timeout is 3s; this dashboard renders several Altair charts + dataframes,
+# and under full-suite load the cold Altair schema build can exceed it → a spurious timeout flake.
+# Give it generous headroom (the assertions, not the clock, decide the outcome).
+RUN_TIMEOUT = 30
 
 
 def _seed(store: Path) -> None:
@@ -39,7 +43,7 @@ def test_dashboard_renders_without_error(tmp_path, monkeypatch):
     store = tmp_path / "events.jsonl"
     _seed(store)
     monkeypatch.setenv("MBC_EVENT_STORE", str(store))
-    at = AppTest.from_file(APP).run()
+    at = AppTest.from_file(APP).run(timeout=RUN_TIMEOUT)
     assert not at.exception
     assert "Analytics" in at.title[0].value
     labels = [m.label for m in at.metric]
@@ -49,6 +53,6 @@ def test_dashboard_renders_without_error(tmp_path, monkeypatch):
 def test_dashboard_empty_store_shows_info(tmp_path, monkeypatch):
     store = tmp_path / "empty.jsonl"
     monkeypatch.setenv("MBC_EVENT_STORE", str(store))
-    at = AppTest.from_file(APP).run()
+    at = AppTest.from_file(APP).run(timeout=RUN_TIMEOUT)
     assert not at.exception
     assert at.info  # the "no events yet" hint is shown
