@@ -94,6 +94,30 @@ def test_analytics_page_wrapper_renders_with_banner(store):
     assert "QA pass rate" in labels and "Inter-reviewer κ" in labels
 
 
+def test_working_copy_path_tracks_the_seed_contents(tmp_path, monkeypatch):
+    """A redeploy with new data must not keep serving the old story from a warm container.
+
+    The working copy is only created when absent, so a fixed filename would pin the app to whatever
+    seed it saw first -- observed live: the reviewer kept rendering a superseded queue after the
+    seed was regenerated.
+    """
+    from app import demo
+
+    monkeypatch.setattr(demo.tempfile, "gettempdir", lambda: str(tmp_path))
+    monkeypatch.delenv("MBC_EVENT_STORE", raising=False)
+    first = demo.demo_store()
+
+    altered = tmp_path / "altered_seed.jsonl"
+    altered.write_bytes(SEED_FILE.read_bytes() + b'{"type":"user_feedback","ts":"2026-08-04",'
+                                                 b'"market":"de-DE","data":{"rating":"up"}}\n')
+    monkeypatch.setattr(demo, "SEED_FILE", altered)
+    monkeypatch.delenv("MBC_EVENT_STORE", raising=False)
+    second = demo.demo_store()
+
+    assert first != second
+    assert Path(second).read_bytes() == altered.read_bytes()
+
+
 def test_banner_names_it_a_demo_on_synthetic_data():
     lowered = BANNER.lower()
     assert "portfolio demo" in lowered and "synthetic data" in lowered

@@ -51,6 +51,25 @@ def test_approve_records_decision_and_clears_queue(tmp_path, monkeypatch):
     assert str(at.metric[0].value) == "0"                 # queue drained after the rerun
 
 
+def test_flagged_reason_with_a_colon_survives_markdown(tmp_path, monkeypatch):
+    """A reason like `guardrail:legal_advice` must reach the reviewer intact.
+
+    Streamlit's markdown reads `:name` as an emoji shortcode and drops it, so rendering reasons as
+    plain text showed a bare "guardrail" and hid which category fired -- the one thing the reviewer
+    needs in order to judge the case. Code spans are exempt, hence the backticks.
+    """
+    store = tmp_path / "events.jsonl"
+    qa = QAResult(market="de-DE", intent="handoff_agent", detected_language="de",
+                  language_ok=True, forbidden_ok=True, format_ok=True, must_ok=True,
+                  regression_ok=True, guardrail_ok=False, guardrail_categories=["legal_advice"],
+                  passed=False, response="Ich leite Sie an einen Agenten weiter.")
+    record_qa_results([qa], ts="t0", path=store)
+    at = _app(store, monkeypatch)
+    assert not at.exception
+    rendered = " ".join(m.value for m in at.markdown)
+    assert "`guardrail:legal_advice`" in rendered
+
+
 def test_user_feedback_button_records_event(tmp_path, monkeypatch):
     store = tmp_path / "events.jsonl"
     _seed_one_failing(store)

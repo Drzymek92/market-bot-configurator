@@ -7,7 +7,7 @@
 
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![Tests](https://img.shields.io/badge/tests-95%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-110%20passing-brightgreen)
 
 Modelled on a real **"Configurator / Market Deployment Specialist"** role: take an existing
 rule-based chatbot to an LLM-powered one, then roll it out and keep its quality under control across
@@ -69,6 +69,10 @@ python scripts/main.py smoke                          # live: LLM gateway connec
 # Optional UIs (Streamlit): pip install -r requirements-app.txt
 streamlit run app/reviewer_app.py                     # human-in-the-loop Inspector review
 streamlit run app/analytics_app.py                    # ops + DS/ML analytics dashboard
+
+# Both UIs behind one entrypoint, pre-loaded with synthetic data (what the hosted demo runs):
+python demo_data/generate.py                          # regenerate the seed (deterministic)
+streamlit run app/streamlit_app.py
 ```
 
 The LLM is reached through **any OpenAI-compatible gateway**, configured by `LLM_BASE_URL` /
@@ -78,7 +82,7 @@ The LLM is reached through **any OpenAI-compatible gateway**, configured by `LLM
 
 - **95 tests, network-free.** AWS is mocked with `moto`; the LLM responder/judge and the language
   detector are injectable and stubbed. A reviewer with no cloud/LLM credentials can run the whole suite.
-  Installing the optional app deps (`requirements-app.txt`) adds 5 Streamlit UI tests (AppTest) — 100 total.
+  Installing the optional app deps (`requirements-app.txt`) adds 15 Streamlit UI tests (AppTest) — 110 total.
 - **Safety rail is proven by test:** a reply containing a forbidden term fails the deterministic
   gate and the judge is skipped *even when stubbed to score 1.0*.
 - **Live path verified** against a live OpenAI-compatible gateway: a real `de-DE` reply was generated

@@ -37,7 +37,11 @@ else:
     item = queue[0]  # highest priority first (non-English + severity)
     st.subheader(f"{item.market} · {item.intent}")
     st.caption(f"priority {item.priority} · detected language: {item.detected_language or 'n/a'}")
-    st.write("**Flagged reasons:** " + (", ".join(item.reasons) or "—"))
+    # Rendered as inline code, not plain text: a reason like `guardrail:legal_advice` contains a
+    # colon, and Streamlit's markdown treats `:name` as an emoji shortcode and silently drops it --
+    # the page showed a bare "guardrail", hiding which category actually fired. Code spans are
+    # exempt from that substitution, so the reason survives verbatim.
+    st.write("**Flagged reasons:** " + (", ".join(f"`{r}`" for r in item.reasons) or "—"))
     st.text_area("Bot response", value=item.response, key="response_view", disabled=True)
 
     reviewer = st.text_input("Reviewer", value="reviewer1", key="reviewer")

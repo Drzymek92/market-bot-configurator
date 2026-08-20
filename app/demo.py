@@ -6,6 +6,7 @@ to run locally -- it exists so the hosted build can (a) say plainly what it is o
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import shutil
 import sys
@@ -25,6 +26,17 @@ BANNER = (
 )
 
 
+def _seed_fingerprint() -> str:
+    """Short content hash of the seed, used in the working copy's filename.
+
+    A fixed filename would be copied once and then reused forever: regenerating the seed left the
+    running app serving the previous data, because the copy step is skipped when the file already
+    exists. Naming the copy after the seed's contents means new data lands at a new path, so a warm
+    container picks up a redeploy instead of quietly serving the old story.
+    """
+    return hashlib.sha256(SEED_FILE.read_bytes()).hexdigest()[:12] if SEED_FILE.is_file() else "noseed"
+
+
 def demo_store() -> str:
     """Point the apps at a writable copy of the synthetic seed and return its path.
 
@@ -35,7 +47,7 @@ def demo_store() -> str:
     existing = os.getenv("MBC_EVENT_STORE")
     if existing:
         return existing
-    store = Path(tempfile.gettempdir()) / "mbc_demo_events.jsonl"
+    store = Path(tempfile.gettempdir()) / f"mbc_demo_events_{_seed_fingerprint()}.jsonl"
     if not store.exists() and SEED_FILE.is_file():
         shutil.copyfile(SEED_FILE, store)
     os.environ["MBC_EVENT_STORE"] = str(store)
