@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # project root on 
 
 import streamlit as st
 
+from app.demo import banner
 from config.settings import EVENT_STORE
 from scripts.feedback import record_user_feedback
 from scripts.review import queue_from_store, submit_review
@@ -25,6 +26,7 @@ STORE = os.getenv("MBC_EVENT_STORE", EVENT_STORE)
 
 st.set_page_config(page_title="Market-Bot Reviewer", layout="centered")
 st.title("Market-Bot Reviewer — Inspector queue")
+banner()
 
 queue = queue_from_store(STORE)
 st.metric("Pending reviews", len(queue))

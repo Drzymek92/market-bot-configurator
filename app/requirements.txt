@@ -1,0 +1,13 @@
+# Dependency manifest for the HOSTED DEMO only.
+#
+# Streamlit Community Cloud resolves dependencies from the entrypoint's own directory before the
+# repository root, so this file -- next to `streamlit_app.py` -- is what the deployment installs.
+# The root `requirements.txt` stays the lean, UI-free core manifest that CI installs (D22: `scripts/`
+# never imports streamlit and the offline suite must not need it).
+#
+# Deliberately NOT `-r ../requirements.txt`: the two dashboards reach only pydantic, streamlit and
+# pandas. Pulling in boto3 and langchain-openai would add well over a hundred megabytes of wheels to
+# every cold container for code these pages never execute.
+streamlit==1.32.0
+pydantic==2.13.4
+pandas==2.2.3

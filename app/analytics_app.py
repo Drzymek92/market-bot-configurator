@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd  # bundled with streamlit
 import streamlit as st
 
+from app.demo import banner
 from config.settings import EVENT_STORE
 from scripts import analytics
 
@@ -24,6 +25,7 @@ STORE = os.getenv("MBC_EVENT_STORE", EVENT_STORE)
 
 st.set_page_config(page_title="Market-Bot Analytics", layout="wide")
 st.title("Market-Bot Analytics — ops + DS/ML collaboration")
+banner()
 
 events = analytics.load(STORE)
 if not events:
