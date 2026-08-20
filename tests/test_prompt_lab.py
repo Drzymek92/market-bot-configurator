@@ -1,12 +1,16 @@
 """M2 — prompt evaluation loop + promotion gate (D13, D14, D12)."""
 from __future__ import annotations
 
+from pathlib import Path
+
 from scripts.judge import StubJudge
 from scripts.loaders import load_market_config
 from scripts.models import PromptScore, TestCase
 from scripts.prompt_lab import ScriptedResponder, evaluate_prompt, promotion_gate
 
-CFG = load_market_config("configs/de-DE.json")
+CONFIGS = Path(__file__).resolve().parents[1] / "configs"
+
+CFG = load_market_config(CONFIGS / "de-DE.json")
 
 CORPUS = [
     TestCase(intent="order_status", user_turn="Wo ist meine Bestellung?", expected_language="de"),

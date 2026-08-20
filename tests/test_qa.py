@@ -2,12 +2,15 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from scripts.loaders import load_market_config
 from scripts.models import TestCase
 from scripts.qa import detect_language, load_snapshot, qa_case, render_csv, render_markdown, run_qa, save_snapshot, write_report
 
-CFG_DE = load_market_config("configs/de-DE.json")  # forbidden: Rechtsberatung, verbindliche Preiszusagen
+CONFIGS = Path(__file__).resolve().parents[1] / "configs"
+
+CFG_DE = load_market_config(CONFIGS / "de-DE.json")  # forbidden: Rechtsberatung, verbindliche Preiszusagen
 
 
 def _case(intent="order_status", turn="Wo ist meine Bestellung?", lang="de", **kw):

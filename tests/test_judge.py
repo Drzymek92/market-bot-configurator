@@ -1,11 +1,15 @@
 """M2 — deterministic safety gate + injectable LLM-as-judge (D14, D12)."""
 from __future__ import annotations
 
+from pathlib import Path
+
 from scripts.judge import ScriptedJudge, StubJudge, deterministic_verdict
 from scripts.loaders import load_market_config
 from scripts.models import TestCase
 
-CFG = load_market_config("configs/de-DE.json")  # forbidden: Rechtsberatung, verbindliche Preiszusagen
+CONFIGS = Path(__file__).resolve().parents[1] / "configs"
+
+CFG = load_market_config(CONFIGS / "de-DE.json")  # forbidden: Rechtsberatung, verbindliche Preiszusagen
 
 
 def _case(**kw):

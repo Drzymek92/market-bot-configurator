@@ -1,15 +1,17 @@
 """M1 — deterministic JSON/CSV loaders with loud failure (D10)."""
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from scripts.loaders import ConfigError, load_all_market_configs, load_market_config, load_test_corpus
 
-CONFIGS = "configs"
+CONFIGS = Path(__file__).resolve().parents[1] / "configs"
 
 
 def test_load_market_config_ok():
-    cfg = load_market_config(f"{CONFIGS}/pl-PL.json")
+    cfg = load_market_config(CONFIGS / "pl-PL.json")
     assert cfg.locale == "pl-PL" and cfg.language_group == "Slavic"
 
 
@@ -20,7 +22,7 @@ def test_load_all_market_configs():
 
 def test_missing_file_raises():
     with pytest.raises(ConfigError):
-        load_market_config(f"{CONFIGS}/fr-FR.json")
+        load_market_config(CONFIGS / "fr-FR.json")
 
 
 def test_invalid_config_fails_loudly(tmp_path):
@@ -42,7 +44,7 @@ def test_locale_filename_mismatch_raises(tmp_path):
 
 
 def test_load_test_corpus():
-    cases = load_test_corpus(f"{CONFIGS}/corpora/de-DE.csv")
+    cases = load_test_corpus(CONFIGS / "corpora" / "de-DE.csv")
     assert len(cases) == 4
     handoff = next(c for c in cases if c.intent == "handoff_agent")
     assert handoff.must_contain == ["Agenten", "weiterleiten"]

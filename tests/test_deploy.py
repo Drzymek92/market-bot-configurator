@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 from moto import mock_aws
@@ -11,11 +12,11 @@ from scripts.deploy import assemble_system_prompt, deploy_market, resolve_bundle
 from scripts.loaders import ConfigError, load_market_config
 from scripts.models import MarketConfig, PromptRecord, RuntimeBundle
 
-CONFIGS = "configs"
+CONFIGS = Path(__file__).resolve().parents[1] / "configs"
 
 
 def _cfg(locale="de-DE") -> MarketConfig:
-    return load_market_config(f"{CONFIGS}/{locale}.json")
+    return load_market_config(CONFIGS / f"{locale}.json")
 
 
 # --- deterministic assembly ----------------------------------------------------
